@@ -1,0 +1,192 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Slab:wght@100..900&display=swap');
+
+@font-face {
+    font-family: idroid;
+    src: url(fontes/idroid.otf);
+}
+/*veja a quantidade de px do seu site no devtools
+ou no window resizer!!*/
+:root { /*lugar onde voce declara todas as variaveis no css*/
+    --color-neutral-1: #ffffff;
+    --color-neutral-2: #edface;
+    --color-neutral-3: #819983;
+    --color-neutral-4: #4E6650;
+    --color-neutral-5: #000000;
+    /*--neutral1: ;*/
+
+    --color-primary-1: #83CC8B;
+    --color-primary-2: #52ac5c;
+    --color-primary-3: #98d49d;
+    /*--primary1: ;*/
+
+    --color-secundary-1: #1D331F;
+    /*--secundary1: ;*/  
+
+    --font-padrao: arial, verdana, helvetica, sans-serif; 
+    --font-destaque: 'Beba Neue', cursive;
+    /*declare sua fonte nas proximas vezes!
+    fica assim:
+    font-family: var(--fonte-padrao);*/
+}
+* { /*coonfiguração que engloba todos os elementos do site*/
+    margin: 0;
+    /*declare padding: 0 tambem antes de começar, vai facilitar sua vida*/
+}
+body {
+    background-color: #83CC8B;
+    font-family: Arial, Helvetica, sans-serif;
+}
+header {
+    background-image: linear-gradient(to top,#143c26,#3ad580) ;
+    color: white;
+    text-align: center;
+    box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.337);   
+}
+header > h1 {
+    text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.341);
+    padding-top: 30px;
+    font-family: 'Bebas Neue';
+}
+header > h4 {
+    text-shadow: 1px 2px 1px rgba(0, 0, 0, 0.412);
+    padding: 10px;
+}
+header > nav {
+    text-align: left;
+    vertical-align: bottom;
+    height: 0px;
+    padding-top: 10px;
+    padding-bottom: 20px;
+}
+nav > a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+nav > a:hover {
+    background-color: #4E6650;
+    color: rgb(224, 245, 204);
+    width: 50px;
+    border-radius: 5px;
+    padding: 7px;
+}
+nav > a::after {
+    content: none;
+}
+main {
+    min-width: 300px; /*MUITO IMPORTANTE RESPONSIVADE*/
+    max-width: 1000px; /*tudo isso*/
+    margin: auto; /*evita que o texto ocupe a tela inteira em telas muito grandes*/
+    background-color: white;
+    padding: 15px;
+    box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.337); /*assim a sombra fica só nas laterais*/
+    border-bottom-left-radius: 20px; /*se liga*/
+    border-bottom-right-radius: 20px; /*arredonda só as bordas de baixo*/
+    overflow: hidden; /*escondi o overflow do bg do youtube*/
+}
+section > h1 {
+    color: #2a572d;
+    font-family: idroid;
+    padding: 5px;
+    margin: 15px 0px;
+}
+section > h2 {
+    color: #1D331F;
+    font-family: idroid;
+    background-image: linear-gradient(to right,#98d49d, white );
+    padding: 2px;
+    margin: 20px 0px ;
+}
+p {
+    text-align: justify;
+    text-indent: 15px;
+    font-size: 15px;
+    margin: 10px 0px;
+    line-height: 1.2em; /*ESPAÇAMENTO ENTRE LINHAS*/
+}
+#bugdroid {
+    /*width: 50%; PORQUE A IMAGEM ESTAVA MUITO GRANDE (tambem eh uma forma de estilizar!) assim ficou muito pequena no celular e embaçando quando crescia*/
+    max-width: 350px; /*nao vai deixar ele crescer demais*/
+    display: block; /*se não fizer isso não centraliza!*/
+    margin-left: auto;
+    margin-right: auto;
+}
+.youtube {
+    background-color: #2f7036;
+    padding: 20px 20px;
+    margin: 0px -20px; /*cola o background na borda negativando a margin*/ 
+    padding-bottom: 50%; /*gambiarra pra centralizar o video do youtube*/
+    position: relative; /*continua embaixo*/ 
+}
+.youtube > iframe {
+    position: absolute;
+    top: 5%; /*meio que essa eh a distancia entre o video e a borda do bg*/
+    left: 5%; /*nao entendi muito mas tá aí pra copiar*/
+    width: 90%; /*na primeira versao só coloquei width e height: 100%*/
+    height: 90%; /*mas assim essa gambiarra eh mais profissional*/
+}
+.aprendamais {
+    background-color: #C5EBD6;
+    margin: 10px 0px;
+    border-radius:15px;
+    overflow: hidden; /*conserta o background do h3*/
+    /*também daria pra esconder negativando a margin assim:
+    margin: -10px -10px 0px 0px; (NO H3) mas minha solução deu certo então seguimos!*/
+    font-weight: 500; 
+}
+.aprendamais > h3 {
+    background-color: #2FA866;
+    color: white;
+    padding: 5px;
+    border: 0px;
+}
+.aprendamais > p {
+    text-align: justify;
+    text-indent: 15px;
+    font-size: 15px;
+    margin: 5px 0px;
+    padding: 8px;
+}
+.aprendamais ul {
+    columns: 2; /*!!!!!*/
+}
+ul {
+    list-style-type: none; 
+}
+ul > li::before {
+    content: "✓ ";
+   /*list-style-type: '\2714\00A0\00A0'; 00A0 eh o espaço sem quebra (ou só espaço) NAO EH COMPATIVEL COM TODOS OS NAVEGADORES AGORA MESMO NAO DEU CERTO*/
+}
+img { /*RESPONSIVIDADE DE IMAGENS!!!!!*/
+    width: 100%;
+}
+.destaque { /*dava pra ter colocado "main strong"(sem vírgula)...*/
+    color: #3e8846;
+    font-weight: bolder;
+}
+a {
+    color: #2f7036;
+    font-weight: bolder;
+    text-decoration: none;
+}
+header > a::after {
+    content: "\1F517"; /*assim coloca simbolos no css*/
+}
+footer {
+    background-color: #1D331F;
+    color: white;
+    padding: 2px;
+    margin: 10px 0px 0px;
+}
+footer > p {
+    text-align: center;
+    font-size: 0.75em;
+}
+.footer {
+    font-weight: bolder;
+}
+footer a {
+    color: white;
+}
